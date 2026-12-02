@@ -1,0 +1,11 @@
+{
+  "name": "meta-pixel-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Repo tests for the meta-pixel-checker skill. The skill itself needs no install; the store walk uses Playwright from ~/.meta-pixel-checker/.",
+  "scripts": {
+    "test": "node --test test/meta.test.mjs test/site.test.mjs test/install.test.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fixture store</title>
+<script>
+// A made-up Shopify-like store with known faults: on the home page a second copy of the pixel runs in a
+// frame (as an app's sandbox would) and sends PageView again; ViewContent without
+// content ids, AddToCart without currency, no InitiateCheckout at checkout.
+window.Shopify = { shop: "fixture-store.myshopify.com" };
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '100000000000001');
+fbq('track', 'PageView');
+if (location.pathname.startsWith('/products/')) fbq('track', 'ViewContent', { value: 20, currency: 'EUR' });
+</script></head>
+<body>
+<h1>Fixture store</h1>
+<script>
+if (location.pathname === '/') {
+  const f = document.createElement('iframe');
+  f.srcdoc = "<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','100000000000001');fbq('track','PageView');<\/script>";
+  document.body.appendChild(f);
+}
+</script>
+<form action="/cart/add" onsubmit="event.preventDefault(); fbq('track', 'AddToCart', { value: 20, content_ids: ['1'], content_type: 'product' });">
+  <button type="submit" name="add">Add to cart</button>
+</form>
+</body></html>

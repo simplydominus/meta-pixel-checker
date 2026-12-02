@@ -1,0 +1,37 @@
+{
+  "source": "example: made-up data",
+  "pixel": {
+    "id": "100000000000001",
+    "name": "Example Store Pixel",
+    "last_fired_time": { "value": "2026-01-15T11:00:00+0000", "source": "Events Manager > Overview" },
+    "first_party_cookies": true,
+    "auto_matching": true,
+    "auto_matching_fields": ["em", "ph", "fn", "ln", "ge", "ct", "st", "zp", "country", "db", "external_id"],
+    "core_setup": false,
+    "automatic_events": false,
+    "track_events_without_code": true,
+    "allow_list": [],
+    "server_connections": ["Shopify"],
+    "diagnostics": [],
+    "hosts_7d": [
+      { "host": "example-store.com", "events": 9000, "purchases": 120 },
+      { "host": "shop.app", "events": 40, "purchases": 3 }
+    ]
+  },
+  "events": [
+    { "name": "PageView", "browser_7d": 5000, "server_7d": 5200, "match_quality": 6.6, "dedup_browser_pct": 98, "dedup_server_pct": 100, "server_match_pct": 95 },
+    { "name": "ViewContent", "browser_7d": 3000, "server_7d": 3100, "match_quality": 6.7, "dedup_browser_pct": 99, "dedup_server_pct": 100, "server_match_pct": 96 },
+    { "name": "AddToCart", "browser_7d": 300, "server_7d": 310, "match_quality": 6.9, "dedup_browser_pct": 100, "dedup_server_pct": 100, "server_match_pct": 97 },
+    { "name": "InitiateCheckout", "browser_7d": 200, "server_7d": 210, "match_quality": 7.4, "dedup_browser_pct": 100, "dedup_server_pct": 100, "server_match_pct": 96 },
+    { "name": "Purchase", "browser_7d": 100, "server_7d": 110, "match_quality": 9.4, "match_keys": { "email": 100, "phone": 80 }, "dedup_browser_pct": 100, "dedup_server_pct": 100, "server_match_pct": 97 }
+  ],
+  "account_pixels": [
+    { "id": "100000000000002", "name": "Old test pixel", "hosts_7d": [] }
+  ],
+  "adsets": [
+    { "id": "200000000000001", "name": "Prospecting", "pixel_id": "100000000000001", "event": "PURCHASE" }
+  ],
+  "ads": [
+    { "id": "300000000000001", "name": "Video 1", "adset_id": "200000000000001", "pixels": ["100000000000001"] }
+  ]
+}

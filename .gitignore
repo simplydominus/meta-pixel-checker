@@ -1,0 +1,6 @@
+pixel-reports/
+report.html
+report.json
+meta-input.json
+!test/example-meta-input.json
+node_modules/

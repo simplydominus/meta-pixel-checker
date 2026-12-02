@@ -1,0 +1,19 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the leak check reads the whole history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leak check, ids and keys (prints 0)
+        run: node test/leak-check.mjs
+      - name: Robot browser, installed the way users install it
+        run: |
+          npm install --prefix ~/.meta-pixel-checker playwright
+          npx --prefix ~/.meta-pixel-checker playwright install --with-deps chromium
+      - run: npm test
