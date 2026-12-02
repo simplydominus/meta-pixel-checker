@@ -59,8 +59,10 @@ export async function walk({ store, product, pixel, headless = true }) {
       const req = route.request(), u = new URL(req.url());
       if (/^\/tr\/?$/.test(u.pathname) && step) {
         const p = new URLSearchParams(u.search);
-        const body = req.postData();
-        if (body && !body.trim().startsWith("{")) for (const [k, v] of new URLSearchParams(body)) if (!p.has(k)) p.set(k, v);
+        const body = req.postData() || "";
+        // Meta's pixel posts its fields as a form upload (multipart, seen 2026-12-02); older versions URL-encode them
+        const fields = /multipart\/form-data/i.test(req.headers()["content-type"] || "") || /^--\S+\r?\nContent-Disposition: form-data/i.test(body) ? [...body.matchAll(/name="([^"]+)"[^\r\n]*\r?\n(?:[^\r\n]+\r?\n)*\r?\n([^\r\n]*)/g)].map((m) => [m[1], m[2]]) : body.trim().startsWith("{") ? [] : new URLSearchParams(body);
+        for (const [k, v] of fields) if (!p.has(k)) p.set(k, v);
         step.events.push({ id: p.get("id"), ev: p.get("ev"), eid: p.get("eid"), value: p.get("cd[value]"), currency: p.get("cd[currency]"), content_ids: p.get("cd[content_ids]") });
       }
       await route.abort();

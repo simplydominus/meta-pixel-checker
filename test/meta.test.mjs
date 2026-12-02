@@ -94,6 +94,15 @@ test("ad sets: another pixel fails, AddToCart warns, no promoted object is info"
 test("an ad without the pixel fails", () => assert.equal(one(run((r) => { r.ads.push({ id: "300000000000002", name: "No tracking", pixels: [] }); }), "ad_tracking", "No tracking"), "fail"));
 test("Purchase at 0 fails", () => assert.equal(one(run((r) => { Object.assign(ev(r, "Purchase"), { browser_7d: 0, server_7d: 0 }); }), "funnel_event", "Purchase"), "fail"));
 test("server 12 against browser 6 warns", () => assert.equal(one(run((r) => { Object.assign(ev(r, "Purchase"), { browser_7d: 6, server_7d: 12 }); }), "server_ratio"), "warn"));
+test("InitiateCheckout server 480 against browser 30 warns; 2 x does not; browser 0 warns; unread browser gives no mark", () => {
+  assert.equal(one(run((r) => { Object.assign(ev(r, "InitiateCheckout"), { browser_7d: 30, server_7d: 480 }); }), "server_ratio_event", "InitiateCheckout"), "warn");
+  assert.equal(run((r) => { Object.assign(ev(r, "InitiateCheckout"), { browser_7d: 40, server_7d: 80 }); }).filter((x) => x.check === "server_ratio_event").length, 0);
+  assert.equal(one(run((r) => { Object.assign(ev(r, "InitiateCheckout"), { browser_7d: 0, server_7d: 480 }); }), "server_ratio_event", "InitiateCheckout"), "warn");
+  assert.equal(run((r) => { Object.assign(ev(r, "InitiateCheckout"), { browser_7d: "not read", server_7d: 480 }); }).filter((x) => x.check === "server_ratio_event").length, 0);
+  const atc = run((r) => { Object.assign(ev(r, "AddToCart"), { browser_7d: 30, server_7d: 480 }); }).find((x) => x.check === "server_ratio_event");
+  assert.equal(atc.mark, "warn");
+  assert.doesNotMatch(atc.fix, /abandoned/);
+});
 test("a not-read value shows not read, never pass", () => {
   const rows = run((r) => { r.pixel.first_party_cookies = { value: "not read", source: "Events Manager > Settings" }; r.pixel.core_setup = "not read"; });
   assert.equal(one(rows, "first_party_cookies"), "not read");

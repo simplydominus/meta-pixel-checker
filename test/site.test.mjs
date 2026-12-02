@@ -29,6 +29,8 @@ function serve({ blockCheckout = false } = {}) {
     if (p.startsWith("/wall")) return html("<html><body>Your connection needs to be verified</body></html>", 429);
     if (p === "/products/missing") return html("<html><body>Not found</body></html>", 404);
     if (p.startsWith("/plain")) return html("<html><body>A store that is not on Shopify</body></html>");
+    // Meta's pixel as seen 2026-12-02: the event's fields posted as a form upload
+    if (p.startsWith("/multipart")) return html(`<html><body>Form<script>const f=new FormData();f.append("id","${PX}");f.append("ev","PageView");fetch("https://www.facebook.com/tr/",{method:"POST",body:f,mode:"no-cors"}).catch(()=>{});</script></body></html>`);
     return html(read("./fixture-store.html"));
   });
   return new Promise((r) => server.listen(0, "127.0.0.1", () => r({ server, url: `http://127.0.0.1:${server.address().port}` })));
@@ -80,6 +82,14 @@ test("edges: bot wall is blocked, a missing product page is not found, a non-Sho
     const plain = await walk({ store: `${url}/plain`, pixel: PX });
     assert.equal(plain.platform, "other");
     assert.ok(judgeSite(plain, ctx, rules).filter((r) => r.mark === "not read").length >= 2);
+  } finally { server.close(); }
+});
+
+test("a pixel call posted as a form upload is read: PageView on Home passes", { skip: !installed && "Playwright not installed" }, async () => {
+  const { server, url } = await serve();
+  try {
+    const rows = judgeSite(await walk({ store: `${url}/multipart`, pixel: PX }), ctx, rules);
+    assert.equal(rows.find((r) => r.title === "PageView on Home")?.mark, "pass", bad(rows).join(" | "));
   } finally { server.close(); }
 });
 

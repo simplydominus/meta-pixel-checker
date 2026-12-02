@@ -358,6 +358,14 @@ export function judgeMeta(meta, ctx, rules) {
           `Server ${ps}, browser ${pb}${pb > 0 ? ` (${Math.round(ratio * 100) / 100} x)` : ""}`, "server_ratio", { ratio: pb > 0 ? Math.round(ratio * 100) / 100 : "many" }, p.source));
       }
     }
+    for (const name of rules.funnel_events.filter((n) => n !== "Purchase")) { // extra server copies inflate that event's counts in Meta's reports
+      const e = get(name), s = num(e?.server_7d), b = num(e?.browser_7d);
+      // server events with no browser copy at all warn too, as the Purchase row does ("many")
+      if (s > 0 && b !== null && (b === 0 || s / b >= rules.server_ratio.other_warn_at)) {
+        const ratio = b > 0 ? Math.round((s / b) * 100) / 100 : "many";
+        rows.push(row("Conversions API", "server_ratio_event", `${name}, server against browser`, "warn", `Server ${s}, browser ${b}${b > 0 ? ` (${ratio} x)` : ""}`, "server_ratio_event", { event: name, ratio }, e.source));
+      }
+    }
   }
   const conns = px.server_connections;
   if (conns.value === null) rows.push(row("Conversions API", "server_connections", "Server connections", NR, "Not read on this path", "check_by_hand", { path: "Events Manager > Settings > Conversions API" }));
