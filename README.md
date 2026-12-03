@@ -1,16 +1,37 @@
 # Meta pixel checker
 
-An AI skill that checks your Meta (Facebook) pixel and tells you, in plain words, what is right, what is
-wrong and how to fix each wrong thing. Install it in your coding AI and say **"check my Meta pixel"**.
-It only reads: it never changes your pixel, your ads or any setting.
+**Events Manager can say "No errors at this time" while your pixel counts one sale twice.**
 
-Installs for Claude Code, Codex, Grok Build, Gemini CLI and Antigravity, and by hand for Cursor. Tested so
-far in Claude Code.
+This free AI skill checks your pixel, your Conversions API, your store and your ads, then hands you one page with each problem, why it costs you and how to fix it, worst first. Install it in Claude Code, Codex, Grok Build, Gemini CLI or Antigravity and say **"check my Meta pixel"**.
+
+It only reads. It never changes your pixel, your ads or a single setting.
+
+![The report: a verdict, a tile per area, and a to-do list ranked by what costs you most](docs/report-example.png)
+*An example report, on made-up data.*
+
+## Why it matters
+If Ads Manager didn't pick it up, Meta cannot act based on it. And if it picked a sale up twice, Meta acts on a sale that never happened.
+
+- Sales counted twice make your ROAS look better than it is, so you scale ads that lose money.
+- A lot of sales that actually happen don't get reported back. Good ads look bad, and you turn off winners.
+- An ad set on an old pixel learns from the wrong sales. Its budget chases the wrong people.
+- Purchase match quality under 9 means fewer sales credited to your ads, and Meta learns from less.
+
+By hand, that's 13 Events Manager pages, then every active ad set and ad, then a walk through your store. This reads them in one run.
+
+## What you get
+One page, `report.html`, that opens in your browser:
+
+1. **The verdict.** "11 things to fix" or "All clear", with how many checks passed.
+2. **Where things stand.** One tile per area (ads, store walk, Conversions API, pixel settings, events, websites): red, amber, green, or grey when it couldn't be read.
+3. **Your to-do list, most expensive first.** Each item says what was found, why it matters and what to do, with the click path where there is one, like *Events Manager > Settings > Conversions API*. Tick them off as you go; the page remembers.
+4. **What to check by hand.** Anything the run couldn't read, with where to look.
+5. **Every check, by area.** Areas with a problem open; clean ones stay folded.
+
+Your AI then walks you through it in plain words, worst problem first. A `report.json` with the same results sits beside it, for your AI or your own tools.
 
 ## What it checks
-It looks from three sides and writes a report (`report.html` and `report.json`) with **pass**, **warn**
-(worth a look), **fail** (broken or against the mark), **info** (a figure for you) or **not read** on
-every line, each with what was found and the fix.
+Every line in the report is marked **fail** (broken or below the mark), **warn** (worth a look), **pass**, **not read** or **info** (a figure for you), with what was found and the fix.
 
 - **Meta's side:** last event received; first-party cookies; Automatic website matching with all eight
   options; Core setup; Track events without code; the five shopping events over 7 days; match quality
@@ -29,6 +50,8 @@ every line, each with what was found and the fix.
 The marks live in `meta-pixel-checker/rules.json`; change any number to your own standard.
 
 ## Install
+Tested so far in Claude Code. Cursor is installed by hand (see the table below).
+
 You need [Node.js](https://nodejs.org) 18 or newer.
 ```
 git clone https://github.com/simplydominus/meta-pixel-checker
