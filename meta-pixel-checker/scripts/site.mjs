@@ -175,7 +175,7 @@ export function judgeSite(site, ctx, rules) {
     }
     for (const [ev, fields] of Object.entries(want)) {
       const got = s.events.filter((e) => mine(e) && e.ev === ev);
-      if (got.length !== 1) rows.push(row(A, "page_event", `${ev} on ${s.name}`, "fail", got.length ? `Sent ${got.length} times` : "Not sent", "page_event", { event: ev, problem: got.length ? "doubled" : "missing", page: s.name }));
+      if (got.length !== 1) rows.push(row(A, "page_event", `${ev} on ${s.name}`, "fail", got.length ? `Sent ${got.length} times` : "Not sent", got.length ? "page_event_doubled" : "page_event_missing", { event: ev, problem: got.length ? "doubled" : "missing", page: s.name }));
       else {
         const missing = fields.filter((f) => !got[0][f]);
         if (missing.length) rows.push(row(A, "event_params", `${ev} on ${s.name}`, "fail", `Missing ${missing.map((f) => FIELD_NAMES[f]).join(", ")}`, "event_params", { event: ev, page: s.name, field: missing.map((f) => FIELD_NAMES[f]).join(", ") }));

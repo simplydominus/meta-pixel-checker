@@ -73,7 +73,7 @@ async function main() {
   if (meta && (account || input)) rows.push(...judgeAds(meta, ctx, rules));
   else if (meta) rows.push(row("Ads", "adset_pixel", "Active ad sets and ads", NR, "No ad account id was given", "check_by_hand", { path: "run again with --account" }));
   const summary = summarise(rows);
-  writeReport(outDir, { pixel, account, store, product, run_at: new Date(now).toISOString(), meta_path: metaPath, walk: site ? site.status : "not run", summary, checks: rows }, token);
+  writeReport(outDir, { pixel, account, store, product, run_at: new Date(now).toISOString(), meta_path: metaPath, walk: site ? site.status : "not run", summary, checks: rows }, token, rules);
   const say = (s) => console.log(cutKey(s, token));
   say(`Report: ${path.join(outDir, "report.html")}`);
   say(`fail ${summary.fail} · warn ${summary.warn} · pass ${summary.pass} · not read ${summary["not read"]} · info ${summary.info}`);
